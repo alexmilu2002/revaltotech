@@ -7,7 +7,7 @@ const languageSwitcher = document.querySelector('#language-switcher');
 const languageToggle = document.querySelector('#language-toggle');
 const languageList = document.querySelector('#language-list');
 const languageOptions = languageList ? [...languageList.querySelectorAll('li[data-lang]')] : [];
-let currentLanguage = 'en';
+let currentLanguage = 'nl';
 const carousel = document.querySelector('#product-carousel');
 const carouselTrack = document.querySelector('#carousel-track');
 const carouselSlides = carouselTrack ? [...carouselTrack.children] : [];
@@ -439,7 +439,7 @@ const translations = {
 };
 
 const setLanguage = (lang) => {
-  const selectedLanguage = translations[lang] ? lang : 'en';
+  const selectedLanguage = translations[lang] ? lang : 'nl';
   const activeTranslations = translations[selectedLanguage];
 
   document.documentElement.lang = selectedLanguage;
@@ -691,5 +691,5 @@ if (carousel && carouselTrack && carouselSlides.length) {
   startAutoplay();
 }
 
-const savedLanguage = localStorage.getItem('revalto-language') || 'en';
+const savedLanguage = localStorage.getItem('revalto-language') || 'nl';
 setLanguage(savedLanguage);
