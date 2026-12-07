@@ -7,7 +7,7 @@ const languageSwitcher = document.querySelector('#language-switcher');
 const languageToggle = document.querySelector('#language-toggle');
 const languageList = document.querySelector('#language-list');
 const languageOptions = languageList ? [...languageList.querySelectorAll('li[data-lang]')] : [];
-let currentLanguage = 'nl';
+let currentLanguage = 'en';
 const carousel = document.querySelector('#product-carousel');
 const carouselTrack = document.querySelector('#carousel-track');
 const carouselSlides = carouselTrack ? [...carouselTrack.children] : [];
@@ -439,7 +439,7 @@ const translations = {
 };
 
 const setLanguage = (lang) => {
-  const selectedLanguage = translations[lang] ? lang : 'nl';
+  const selectedLanguage = translations[lang] ? lang : 'en';
   const activeTranslations = translations[selectedLanguage];
 
   document.documentElement.lang = selectedLanguage;
@@ -512,7 +512,7 @@ if (quoteForm) {
     const formData = new FormData(quoteForm);
     const name = formData.get('name') || 'there';
     const submitButton = quoteForm.querySelector('button[type="submit"]');
-    formData.append('_subject', `New inquiry from ${name} via revaltotech.nl`);
+    formData.append('_subject', `New inquiry from ${name} via revaltotech.com`);
     formData.append('_template', 'table');
     formData.append('_captcha', 'false');
     submitButton.disabled = true;
@@ -691,5 +691,5 @@ if (carousel && carouselTrack && carouselSlides.length) {
   startAutoplay();
 }
 
-const savedLanguage = localStorage.getItem('revalto-language') || 'nl';
+const savedLanguage = localStorage.getItem('revalto-language') || 'en';
 setLanguage(savedLanguage);
